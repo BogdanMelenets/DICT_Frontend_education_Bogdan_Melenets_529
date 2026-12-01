@@ -1,0 +1,24 @@
+@use '../variables' as *;
+@use '../abstractions/mixins' as *;
+
+body {
+  font-family: $font-main;
+  background-color: $color-gray-bg;
+  color: $color-white;
+  max-width: 80em;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+main section {
+  margin: 40px 0;
+}
+
+.containerpramokutnik {
+  display: flex;
+  gap: 15px;
+}
+
+.boxpramokutnik {
+  @include box-base($color-sage, 4px);
+}

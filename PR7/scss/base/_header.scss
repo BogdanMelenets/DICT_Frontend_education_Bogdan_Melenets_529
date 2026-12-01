@@ -1,0 +1,22 @@
+@use '../variables' as *;
+
+.site-header {
+  background-color: $color-header-bg;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  font-family: $font-main;
+
+  .container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .inline-list {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+  }
+}

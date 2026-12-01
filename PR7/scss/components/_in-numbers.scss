@@ -1,0 +1,12 @@
+@use '../variables' as *;
+@use '../abstractions/mixins' as *;
+
+.boxpramokutnik_chisla {
+  @include box-base($color-olive, 20px);
+  padding: 10px;
+  border: 1px solid $color-gray-bg;
+
+  &:not(:last-child) {
+    border-left: 1px solid $color-red-accent;
+  }
+}
