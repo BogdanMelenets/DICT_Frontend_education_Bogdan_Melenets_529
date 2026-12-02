@@ -10,7 +10,7 @@
   width: 200px;
   height: 100px;
   background-color: $bg-color;
-  color: $color-white;
+  color: $primary-light;
   border-radius: $radius;
   @include flex-center;
 }
@@ -18,8 +18,8 @@
 @mixin card-carousel {
   flex: 0 0 calc(33.333% - 16px);
   min-width: 280px;
-  background: $color-white;
-  border: 1px solid $color-gray-bg;
+  background: $primary-light;
+  border: 1px solid $silver;
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);

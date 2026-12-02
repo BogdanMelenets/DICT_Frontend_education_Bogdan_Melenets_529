@@ -5,7 +5,7 @@
   @include card-carousel;
 
   &:not(:last-child) {
-    border-left: 1px solid $color-red-accent;
+    border-left: 1px solid $red_a;
   }
 }
 
@@ -13,8 +13,8 @@
   flex: 1;
   position: relative;
   overflow: hidden;
-  background-color: $color-sage;
-  color: $color-white;
+  background-color: $color-section-blue;
+  color: $primary-light;
   border-radius: 4px;
   @include flex-center;
 

@@ -1,8 +1,8 @@
 @use '../variables' as *;
 
 .site-footer {
-  background-color: $color-footer-bg;
-  color: $color-white;
+  background-color: $grey;
+  color: $primary-light;
   padding: 40px;
 
   .footer-container {
@@ -20,7 +20,7 @@
     }
 
     a {
-      color: $color-white;
+      color: $primary-light;
       text-decoration: none;
     }
   }

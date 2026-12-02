@@ -3,11 +3,16 @@
 
 body {
   font-family: $font-main;
-  background-color: $color-gray-bg;
-  color: $color-white;
+  background: var(--primary-color);
+  color: var(--primary-text-color);
   max-width: 80em;
   margin: 0 auto;
   padding: 20px 16px;
+}
+
+
+a {
+  color: var(--red-color);
 }
 
 main section {
@@ -20,5 +25,5 @@ main section {
 }
 
 .boxpramokutnik {
-  @include box-base($color-sage, 4px);
+  @include box-base($color-section-blue, 4px);
 }
