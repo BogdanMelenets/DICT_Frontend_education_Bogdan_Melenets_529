@@ -1,12 +1,12 @@
-@use '../variables' as *;
-@use '../abstractions/mixins' as *;
+#in-numbers {
+  .cards-wrapper {
+    .card {
+      padding: 10px;
+      border-right: 1px solid $red;
 
-.boxpramokutnik_chisla {
-  @include box-base($primary_hover, 20px);
-  padding: 10px;
-  border: 1px solid $silver;
-
-  &:not(:last-child) {
-    border-left: 1px solid $red_a;
+      &:last-child {
+        border-right: none;
+      }
+    }
   }
 }

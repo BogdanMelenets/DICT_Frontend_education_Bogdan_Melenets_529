@@ -1,38 +1,5 @@
-@use '../variables' as *;
-
-@mixin flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@mixin box-base($bg-color, $radius: 4px) {
-  width: 200px;
-  height: 100px;
-  background-color: $bg-color;
-  color: $primary-light;
-  border-radius: $radius;
-  @include flex-center;
-}
-
-@mixin card-carousel {
-  flex: 0 0 calc(33.333% - 16px);
-  min-width: 280px;
-  background: $primary-light;
-  border: 1px solid $silver;
+@mixin card {
+  padding: $base-padding;
   border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-  scroll-snap-align: start;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.3s ease;
-}
-
-@mixin respond-to($breakpoint) {
-  @media (max-width: $breakpoint) {
-    @content;
-  }
+  border: 1px solid $grey;
 }

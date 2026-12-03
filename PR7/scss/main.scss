@@ -1,14 +1,12 @@
-// Variables & Abstractions
-@use 'variables';
-@use 'abstractions/mixins';
-
-// Base
-@use 'base/general';
-@use 'base/header';
-@use 'base/footer';
-
-// Components
-@use 'components/specialties';
-@use 'components/in-numbers';
-@use 'components/feedbacks';
-@use 'components/news';
+@import "variables/breakpoints";
+@import "variables/colors";
+@import "variables/fonts";
+@import "variables/typography";
+@import "abstractions/mixins";
+@import "base/general";
+@import "base/header";
+@import "base/footer";
+@import "components/feedbacks";
+@import "components/in-numbers";
+@import "components/news";
+@import "components/specialties";
