@@ -1,0 +1,97 @@
+@use '../variables' as *;
+@use '../abstractions/mixins' as *;
+
+body {
+  font-family: $font-main;
+  background: var(--primary-color);
+  color: var(--primary-text-color);
+  max-width: 80em;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+
+a {
+  color: var(--red-color);
+}
+
+main section {
+  margin: 40px 0;
+}
+
+.containerpramokutnik {
+  display: flex;
+  gap: 15px;
+}
+
+.boxpramokutnik {
+  @include box-base($color-section-blue, 4px);
+}
+
+#banner {
+  position: relative;
+  height: 720px;
+  display: flex;
+  align-items: center;
+  background-color: #212121; // Підігнано під фон самої картинки (або приберіть background-color, якщо фон задано для body)
+  padding: 0 20px;
+  // Прибираємо overflow: hidden, щоб нічого не обрізалося
+  font-family: $font-main;
+
+  .content-wrapper {
+    width: 72%; // Трохи ширше, щоб заголовок вмістився в 1 рядок
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    position: relative;
+    z-index: 9;
+
+    h1 {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap; // Забороняє перенос слова "зараз!" на другий рядок
+    }
+
+    .description {
+      max-width: 650px;
+
+      p {
+        margin: 0;
+        color: #E0E0E0;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #E53935;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      font-style: italic;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  }
+
+  .image-wrapper {
+    position: absolute;
+    top: 0; // фото починається рівно від верху банера
+    right: 20px;
+    z-index: 1;
+
+    img {
+      display: block;
+      height: 680px; // Вся картинка повністю вміщається по висоті банера
+      width: auto;
+      mix-blend-mode: lighten; // Прибере сірий прямокутник навколо картинки, зливши її з темним фоном!
+    }
+  }
+}

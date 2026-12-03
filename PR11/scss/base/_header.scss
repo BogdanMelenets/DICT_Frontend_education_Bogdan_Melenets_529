@@ -1,0 +1,137 @@
+@use '../variables' as *;
+
+.site-header {
+  background-color: $primary-light-head;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  font-family: $font-main;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+
+  .container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .search {
+    width: 24px;
+    margin-left: auto;
+  }
+
+  .logo {
+    width: 104px;
+  }
+
+  .lang {
+    width: 104px;
+  }
+
+  .nav-link{
+    width: calc(100% - 292px);
+    .main-menu {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      font-weight: bold;
+      .menu-link {
+        text-decoration: none;
+        color: $silver-head;
+        text-transform: uppercase;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .lang {
+    width: 104px;
+    .lang-wrapper {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      &::before {
+        content: "";
+        display: block;
+        width: 38px;
+        height: 24px;
+        border-radius: 100px;
+        border: 1px solid $silver;
+        order: 2;
+      }
+      li {
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 24px;
+        color: $grey-head;
+        position: relative;
+        a {
+          text-decoration: none;
+          color: $grey-head;
+          display: inline-block;
+          font-size: 14px;
+          font-weight: bold;
+          line-height: 24px;
+          &.is-active {
+            color: $silver-head;
+          }
+        }
+        &.ua {
+          order: 1;
+          a {
+            &::after {
+              content: '';
+              display: none;
+              width: 18px;
+              height: 18px;
+              border-radius: 50%;
+              background: linear-gradient(to bottom, #0057B7 50%, #FFD700 50%);
+              position: absolute;
+              top: 3px;
+              right: -31px;
+              z-index: 2;
+            }
+            &.is-active {
+              &::after {
+                display: block;
+              }
+            }
+          }
+        }
+        &.en {
+          order: 3;
+          a {
+            &::before {
+              content: '';
+              display: none;
+              width: 18px;
+              height: 18px;
+              border-radius: 50%;
+              background: radial-gradient(circle, #C8102E 35%, #FFFFFF 36%, #FFFFFF 55%, #012169 56%);
+              position: absolute;
+              top: 3px;
+              left: -31px;
+              z-index: 2;
+            }
+            &.is-active {
+              &::before {
+                display: block;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
