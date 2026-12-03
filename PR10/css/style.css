@@ -1,0 +1,216 @@
+/* ==========================================================================
+   1. БАЗОВІ СТИЛІ (MOBILE-FIRST: до 767px)
+   Одноколонковий макет, бургер-меню, базовий текст 14px
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    background-color: #f2f2f2;
+}
+
+/* Типографіка для мобільних пристроїв */
+h1 { font-size: 28px; line-height: 1.4; }
+h2 { font-size: 26px; line-height: 1.4; }
+h3 { font-size: 24px; line-height: 1.4; }
+h4 { font-size: 22px; line-height: 1.4; }
+h5 { font-size: 20px; line-height: 1.4; }
+h6 { font-size: 18px; line-height: 1.4; }
+
+/* Контейнер на весь екран */
+.page-wrapper {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.header {
+    background-color: darkolivegreen;
+    color: #009bfc;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Навігація та бургер-меню (Мобільні та Планшети) */
+.navigation {
+    background-color: #809000;
+    color: #2c3e50;
+    padding: 10px 15px;
+    position: relative;
+}
+
+/* Прихований чекбокс для роботи бургера без JS */
+.menu-toggle {
+    display: none;
+}
+
+/* Кнопка-іконка бургера */
+.burger-icon {
+    display: inline-block;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+    user-select: none;
+}
+
+/* Список посилань (прихований за замовчуванням) */
+.nav-list {
+    display: none;
+    flex-direction: column;
+    list-style: none;
+    margin-top: 10px;
+    gap: 10px;
+    text-align: center;
+}
+
+/* Відкриття меню при натисканні на бургер */
+.menu-toggle:checked ~ .nav-list {
+    display: flex;
+}
+
+.nav-list a {
+    color: #2c3e50;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    padding: 5px;
+}
+
+/* Основний контент: 1 колонка */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    background-color: #809080;
+    padding: 15px;
+}
+
+.intro {
+    background-color: cadetblue;
+    color: brown;
+    padding: 10px;
+}
+
+.intro h2 {
+    text-align: center;
+}
+
+.intro h3 {
+    text-align: left;
+}
+
+.sidebar {
+    text-align: center;
+    background-color: cadetblue;
+    padding: 10px;
+}
+
+/* Галерея: 1 колонка на мобільних */
+.gallery {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.gallery__item {
+    background-color: #e6e6e6;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gallery__item img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ==========================================================================
+   2. ПЛАНШЕТИ (від 768px до 1023px)
+   Двоколонковий макет, бургер-меню залишається, текст 16px
+   ========================================================================== */
+@media screen and (min-width: 768px) {
+    body {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    /* Типографіка для планшетів */
+    h1 { font-size: 32px; }
+    h2 { font-size: 28px; }
+    h3 { font-size: 26px; }
+    h4 { font-size: 24px; }
+    h5 { font-size: 22px; }
+    h6 { font-size: 20px; }
+
+    /* Двоколонковий макет: основний блок + sidebar */
+    .content-grid {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 20px;
+        padding: 20px;
+    }
+
+    /* Галерея у 2 колонки */
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==========================================================================
+   3. ДЕСКТОПНІ ПРИСТРОЇ (від 1024px і більше)
+   Трьох- та більше колонковий макет, горизонтальне меню, текст 16px
+   ========================================================================== */
+@media screen and (min-width: 1024px) {
+    body {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    /* Типографіка для десктопів */
+    h1 { font-size: 36px; }
+    h2 { font-size: 32px; }
+    h3 { font-size: 30px; }
+    h4 { font-size: 28px; }
+    h5 { font-size: 24px; }
+    h6 { font-size: 22px; }
+
+    /* Ховаємо іконку бургера і показуємо горизонтальне меню */
+    .burger-icon {
+        display: none;
+    }
+
+    .nav-list {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 0;
+        gap: 25px;
+    }
+
+    /* Трьохколонковий макет сторінки (або 2 колонки контенту + sidebar) */
+    .content-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    /* Галерея на 3 колонки */
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

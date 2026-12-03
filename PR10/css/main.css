@@ -1,0 +1,592 @@
+@import url("https://googleapis.com");
+
+:root {
+  --primary-color: #1d1d1d;
+  --primary-text-color: #f8f8f8;
+  --red-color: #ff3b39;
+  --red-hover-color: #ff3b39;
+  --grey-color: #7c7c7c;
+  --silver-color: #bfbfbf;
+}
+
+[data-theme=light] {
+  --primary-color: #f8f8f8;
+  --primary-text-color: #1d1d1d;
+  --red-color: #ff3b39;
+  --red-hover-color: #ff3b39;
+  --grey-color: #7c7c7c;
+  --silver-color: #bfbfbf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1. МОБІЛЬНІ ПРИСТРОЇ (БАЗОВІ СТИЛІ: до 767px)
+   Одноколонковий макет, бургер-меню, текст 14px, line-height: 1.4
+   ========================================================================== */
+
+body {
+  font-size: 14px;
+  line-height: 1.4;
+  font-family: "Comfortaa", sans-serif;
+  background: var(--primary-color);
+  color: var(--primary-text-color);
+  max-width: 80em;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  line-height: 1.4;
+  font-weight: 700;
+  font-family: "Geologica", sans-serif;
+}
+
+h1, .h1 { font-size: 28px; }
+h2, .h2 { font-size: 26px; }
+h3, .h3 { font-size: 24px; }
+h4, .h4 { font-size: 22px; }
+h5, .h5 { font-size: 20px; }
+h6, .h6 { font-size: 18px; }
+
+.p, p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+.small, small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.scc_large-text, .large {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+a {
+  color: var(--red-color);
+  font-weight: 400;
+  text-decoration: underline;
+}
+a:active, a:hover, a:focus {
+  text-decoration: none;
+}
+
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+main section {
+  margin: 30px 0;
+}
+
+/* Контейнери прямокутників: 1 колонка на мобільних */
+.containerpramokutnik {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.boxpramokutnik {
+  width: 100%;
+  height: 100px;
+  background-color: #009bfc;
+  color: #f8f8f8;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boxpramokutnik_spec,
+.boxpramokutnik_chisla {
+  width: 100%;
+  height: 100px;
+  background-color: #ff1a18;
+  color: #f8f8f8;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px solid #bfbfbf;
+}
+
+/* Шапка та Бургер-меню (Мобільні та Планшети) */
+.site-header {
+  background-color: #1C1C1C;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  font-family: "Comfortaa", sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.site-header .logo {
+  width: 90px;
+}
+
+.site-header .search {
+  width: 24px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* Перемикач мов */
+.site-header .lang {
+  width: 104px;
+}
+.site-header .lang .lang-wrapper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.site-header .lang .lang-wrapper::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 24px;
+  border-radius: 100px;
+  border: 1px solid #bfbfbf;
+  order: 2;
+}
+.site-header .lang .lang-wrapper li {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 24px;
+  color: #888888;
+  position: relative;
+}
+.site-header .lang .lang-wrapper li a {
+  text-decoration: none;
+  color: #888888;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 24px;
+}
+.site-header .lang .lang-wrapper li a.is-active {
+  color: #FFFFFF;
+}
+.site-header .lang .lang-wrapper li.ua { order: 1; }
+.site-header .lang .lang-wrapper li.ua a::after {
+  content: "";
+  display: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #0057B7 50%, #FFD700 50%);
+  position: absolute;
+  top: 3px;
+  right: -31px;
+  z-index: 2;
+}
+.site-header .lang .lang-wrapper li.ua a.is-active::after { display: block; }
+.site-header .lang .lang-wrapper li.en { order: 3; }
+.site-header .lang .lang-wrapper li.en a::before {
+  content: "";
+  display: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #C8102E 35%, #FFFFFF 36%, #FFFFFF 55%, #012169 56%);
+  position: absolute;
+  top: 3px;
+  left: -31px;
+  z-index: 2;
+}
+.site-header .lang .lang-wrapper li.en a.is-active::before { display: block; }
+
+/* --- ВМОНТОВАНИЙ БЛОК НАВІГАЦІЇ ТА БУРГЕР-МЕНЮ --- */
+/* Базові стилі (мобільні та планшети) */
+.site-header .nav-link {
+  width: auto;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.site-header .nav-link .main-menu.show {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 20px;
+  background-color: #1C1C1C;
+  border: 1px solid #333333;
+  z-index: 100;
+}
+
+.site-header .nav-link .burger-menu {
+  margin-left: auto;
+  width: fit-content;
+}
+
+.site-header .nav-link .burger-menu .menu-toggle {
+  margin: 0;
+  padding: 6px 12px;
+  background-color: var(--red-color);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  font-family: "Comfortaa", sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.site-header .nav-link .main-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.site-header .nav-link .main-menu .menu-link {
+  text-decoration: none;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.site-header .nav-link .main-menu .menu-link:hover {
+  color: var(--red-color);
+}
+
+.site-header .nav-link .main-menu.show {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 53px;
+  width: 90%;
+  left: 0;
+  margin: 0;
+  padding: 20px;
+  background-color: #1C1C1C;
+  border: 1px solid #333333;
+  z-index: 100;
+}
+
+/* Баннер: одноколонковий макет на мобільних */
+#banner {
+  position: relative;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #212121;
+  padding: 30px 20px;
+  overflow: hidden;
+}
+
+#banner .content-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+  z-index: 9;
+}
+
+#banner .content-wrapper h1 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 28px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+#banner .content-wrapper .description p {
+  margin: 0;
+  color: #E0E0E0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#banner .content-wrapper .button {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #E53935;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#banner .image-wrapper {
+  position: relative;
+  margin-top: 20px;
+  z-index: 1;
+  text-align: center;
+}
+
+#banner .image-wrapper img {
+  max-width: 100%;
+  height: auto;
+  max-height: 300px;
+  mix-blend-mode: lighten;
+}
+
+/* Секція Science: 1 колонка на мобільних */
+.science-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.science-section .left-side {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.science-section .left-side img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.science-section .right-side {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.science-section .right-side .main-feature-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.science-section .subtitle {
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0076fe;
+  letter-spacing: 1px;
+}
+
+.science-section .title {
+  font-size: 26px;
+  color: var(--primary-text-color);
+  line-height: 1.4;
+}
+
+.science-section .description {
+  font-size: 14px;
+  color: #7c7c7c;
+  line-height: 1.4;
+}
+
+.science-section .btn {
+  align-self: flex-start;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 5px;
+  background: var(--red-color);
+  color: var(--primary-text-color);
+  padding: 10px 18px;
+  margin: 20px 0;
+  border: 1px solid var(--red-color);
+}
+.science-section .btn p { margin: 0; }
+
+/* Футер: 1 колонка на мобільних */
+.site-footer {
+  background-color: #7c7c7c;
+  color: #f8f8f8;
+  padding: 30px 20px;
+}
+
+.site-footer .footer-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.site-footer .footer-contacts p { margin: 5px 0; }
+.site-footer .footer-contacts a { color: #f8f8f8; text-decoration: none; }
+
+/* ==========================================================================
+   2. ПЛАНШЕТИ (від 768px до 1023px)
+   Двоколонковий макет, бургер-меню зберігається, текст 16px, line-height: 1.4
+   ========================================================================== */
+@media screen and (min-width: 768px) {
+  body, .p, p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  h1, .h1 { font-size: 32px; }
+  h2, .h2 { font-size: 28px; }
+  h3, .h3 { font-size: 26px; }
+  h4, .h4 { font-size: 24px; }
+  h5, .h5 { font-size: 22px; }
+  h6, .h6 { font-size: 20px; }
+
+  /* Двоколонкові сітки */
+  .containerpramokutnik {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Баннер у 2 колонки */
+  #banner {
+    flex-direction: row;
+    justify-content: space-between;
+    height: 550px;
+    padding: 0 30px;
+  }
+  #banner .content-wrapper {
+    width: 60%;
+  }
+  #banner .content-wrapper h1 {
+    font-size: 32px;
+  }
+  #banner .content-wrapper .description p {
+    font-size: 16px;
+  }
+  #banner .image-wrapper {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    margin-top: 0;
+  }
+  #banner .image-wrapper img {
+    max-height: 500px;
+  }
+
+  /* Секція Science у 2 колонки */
+  .science-section {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .science-section .left-side {
+    grid-template-columns: 1fr 1fr;
+  }
+  .science-section .left-side .img-large {
+    grid-row: span 2;
+    height: 100%;
+    min-height: 300px;
+  }
+  .science-section .left-side img {
+    height: 150px;
+  }
+  .science-section .title {
+    font-size: 28px;
+  }
+  .science-section .description {
+    font-size: 16px;
+  }
+  /* Футер у 2 колонки */
+  .site-footer .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    text-align: left;
+  }
+}
+/* ==========================================================================
+3. ДЕСКТОПНІ ПРИСТРОЇ (від 1024px і вище)
+Трьох- та більше колонковий макет, меню у шапці, текст 16px, line-height: 1.4
+========================================================================== */
+@media screen and (min-width: 1024px) {
+  body, .p, p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  h1, .h1 { font-size: 36px; }
+  h2, .h2 { font-size: 32px; }
+  h3, .h3 { font-size: 30px; }
+  h4, .h4 { font-size: 28px; }
+  h5, .h5 { font-size: 24px; }
+  h6, .h6 { font-size: 22px; }
+  .site-header {
+    flex-wrap: nowrap;
+    padding: 20px;
+  }
+  .site-header .logo {
+    width: 104px;
+  }
+  /* Ховаємо кнопку бургера на десктопі та розгортаємо меню */
+  .site-header .nav-link {
+    width: calc(100% - 292px);
+    justify-content: center;
+  }
+  .site-header .nav-link .burger-menu {
+    display: none;
+  }
+  .site-header .nav-link .main-menu {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    position: static;
+    width: auto;
+    padding: 0;
+    background: none;
+    border: none;
+  }
+  /* Трьохколонковий макет для блоків прямокутників */
+  .containerpramokutnik {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  /* Десктопний баннер */
+  #banner {
+    height: 720px;
+  }
+  #banner .content-wrapper {
+    width: 72%;
+  }
+  #banner .content-wrapper h1 {
+    font-size: 36px;
+    white-space: nowrap;
+  }
+  #banner .image-wrapper img {
+    height: 680px;
+    max-height: none;
+  }
+  /* Секція Science */
+  .science-section {
+    gap: 40px;
+  }
+  .science-section .title {
+    font-size: 32px;
+  }
+  /* Футер на 3 колонки */
+  .site-footer .footer-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
