@@ -1,0 +1,38 @@
+$primary-light-head: #1C1C1C; // Темний фон хедера (замість світлого)
+$silver-head: #FFFFFF;        // Білий колір для активної мови (UA) та рамки перемикача
+$grey-head: #888888;          // Сірий колір для неактивної мови (EN)
+
+
+
+$color-primary: #007bff;
+$color-primary-bright: #0076fe;
+$color-primary-hover: #0056b3;
+$color-section-blue: #009bfc;
+
+$primary: #1d1d1d;
+$grey: #7c7c7c;
+$primary-light: #f8f8f8;
+$red_p: #ff3b39;
+$silver: #bfbfbf;
+$red_a: #ff3b39;
+$primary_background: #1d1d1d;
+$primary_hover: #ff1a18;
+
+:root {
+  --primary-color: #{$primary};
+  --primary-text-color: #{$primary-light};
+  --red-color: #{$red_p};
+  --red-hover-color: #{$red_a};
+  --grey-color: #{$grey};
+  --silver-color: #{$silver};
+}
+[data-theme="light"] {
+  --primary-color: #{$primary-light};
+  --primary-text-color: #{$primary};
+  --red-color: #{$red_p};
+  --red-hover-color: #{$red_a};
+  --grey-color: #{$grey};
+  --silver-color: #{$silver};
+}
+
+

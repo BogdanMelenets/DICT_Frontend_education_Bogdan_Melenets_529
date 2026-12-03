@@ -1,0 +1,77 @@
+.header
+{
+    background-color: darkolivegreen;
+    color: #009bfc;
+    text-align: center;
+}
+.navigation
+{
+    background-color: #809000;
+    color: #2c3e50;
+    text-align: center;
+}
+.intro
+{
+    background-color: cadetblue;
+    color: brown;
+
+    padding: 10px;
+
+    h2{
+        text-align: center;
+    };
+    h3{
+        text-align: left;
+    };
+}
+
+.sidebar{
+    text-align: center;
+    background-color: cadetblue;
+}
+
+/* Контейнер на весь екран */
+.page-wrapper {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #f2f2f2;
+}
+
+/* Основний блок + Sidebar (minmax(0, ...) не дає фото розтягувати колонку) */
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    background-color: #809080;
+    padding: 20px;
+}
+
+/* Галерея: 2 рівні колонки в рядку */
+.gallery {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+/* Картка під фото */
+.gallery__item {
+    background-color: #e6e6e6;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Саме зображення: зменшене до 33% всередині картки */
+.gallery__item img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    display: block;
+}

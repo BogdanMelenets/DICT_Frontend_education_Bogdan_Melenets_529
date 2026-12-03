@@ -1,0 +1,27 @@
+@use '../variables' as *;
+
+.site-footer {
+  background-color: $grey;
+  color: $primary-light;
+  padding: 40px;
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .footer-contacts {
+    p {
+      margin: 5px 0;
+    }
+
+    a {
+      color: $primary-light;
+      text-decoration: none;
+    }
+  }
+}
