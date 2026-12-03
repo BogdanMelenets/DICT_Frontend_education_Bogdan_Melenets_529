@@ -1,0 +1,12 @@
+@use '../variables' as *;
+@use '../abstractions/mixins' as *;
+
+.boxpramokutnik_chisla {
+  @include box-base($primary_hover, 20px);
+  padding: 10px;
+  border: 1px solid $silver;
+
+  &:not(:last-child) {
+    border-left: 1px solid $red_a;
+  }
+}
